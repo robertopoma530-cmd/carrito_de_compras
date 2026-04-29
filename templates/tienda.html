@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2 class="text-center titulo-bienvenida mb-4">Productos</h2>
+
+<div class="row">
+{% for id, p in productos.items() %}
+<div class="col-md-3">
+    <div class="card producto text-center p-3">
+
+        <div class="icono">{{ p[2] }}</div>
+
+        <h5 class="texto-amarillo">{{ p[0] }}</h5>
+        <p class="texto-amarillo">Bs {{ p[1] }}</p>
+
+        <a href="/agregar/{{ id }}" class="btn btn-agregar-verde">
+            Agregar
+        </a>
+
+    </div>
+</div>
+{% endfor %}
+</div>
+{% endblock %}
